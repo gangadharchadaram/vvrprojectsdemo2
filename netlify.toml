@@ -1,0 +1,12 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# The React app lives in frontend/ and must be compiled before it is published.
+[build]
+  base = "frontend"
+  # Install explicitly: not every build environment installs frontend/ dependencies first.
+  # --include=dev is needed because Vite is a dev dependency.
+  command = "npm ci --include=dev && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
