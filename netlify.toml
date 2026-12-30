@@ -1,0 +1,13 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# The site is a Vite app in frontend/. publish is relative to the base directory.
+[build]
+  base = "frontend"
+  # Install explicitly: preview builds do not always install frontend/ dependencies first.
+  # --include=dev is needed because Vite is a dev dependency.
+  command = "npm ci --include=dev && npm run build"
+  publish = "dist"
+
+# Vite 8 needs Node 20.19+ or 22.12+.
+[build.environment]
+  NODE_VERSION = "22"
